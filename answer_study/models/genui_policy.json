@@ -1,0 +1,45 @@
+{
+  "sessions": 52,
+  "questions": 260,
+  "changes": 774,
+  "excluded_sessions": [
+    "P10"
+  ],
+  "metrics": {
+    "examples": 1704,
+    "model": 0.3794466403162055,
+    "context_only": 0.3794466403162055,
+    "popular": 0.4426877470355731,
+    "uniform_random_expected": 0.3011857707509881
+  },
+  "evaluated_questions": 253,
+  "participant_groups": 49,
+  "training_examples": 1704,
+  "selected_labels": "preferred",
+  "regularization_C": 0.005,
+  "evaluation": "Five participant-grouped outer folds, three inner folds for model selection",
+  "version": 1,
+  "looks": [
+    "text",
+    "visual",
+    "steps",
+    "example",
+    "summary",
+    "simple"
+  ],
+  "trained": "2026-12-03T23:06:21+05:00",
+  "popularity": {
+    "steps": 0.2103213242453749,
+    "visual": 0.18403115871470302,
+    "example": 0.16845180136319376,
+    "summary": 0.16455696202531644,
+    "simple": 0.14800389483933787,
+    "text": 0.124634858812074
+  },
+  "source": [
+    "data (1).zip",
+    "data.zip",
+    "data_ahzam.zip",
+    "HCI_dataset.zip"
+  ]
+}

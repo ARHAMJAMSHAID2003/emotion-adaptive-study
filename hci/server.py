@@ -13,7 +13,7 @@ from . import paths
 from .clock import now
 
 
-def create_app(session=None, preview_site=None):
+def create_app(session=None, preview_site=None, preview_view=None):
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
     @app.get("/")
@@ -25,6 +25,10 @@ def create_app(session=None, preview_site=None):
     @app.get("/api/clock")
     def clock():
         return {"t": now()}
+
+    @app.get("/api/preview/menu")
+    def preview_menu():
+        return {"view": preview_view}
 
     def need_session():
         if session is None:

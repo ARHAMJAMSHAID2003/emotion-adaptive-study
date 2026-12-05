@@ -31,3 +31,8 @@ server:
   port: 8765
 
 browser: edge               # edge | chrome
+
+menu_model:
+  model: qwen2.5:1.5b
+  url: http://127.0.0.1:11434/api/generate
+  timeout_seconds: 90

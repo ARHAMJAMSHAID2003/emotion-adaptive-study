@@ -34,7 +34,7 @@ def cmd_session(args):
     cfg = config.load()
     try:
         session = Session(cfg, args.group, args.participant, mock=args.mock, fast=args.fast,
-                          pilot=args.pilot, resume=args.resume)
+                          pilot=args.pilot, resume=args.resume, adaptive=args.adaptive)
     except (SessionExists, config.ConfigError, ValueError) as exc:
         console.print(f"[red]{exc}[/]")
         return 1
@@ -102,8 +102,12 @@ def cmd_preview(args):
 
     cfg = config.load()
     site = cfg.group(args.group)["site"]
+    view = None
+    if args.emotion:
+        from .menu_model import generate_view
+        view = generate_view(cfg.experiment["menu_model"], config.load_site(site), args.emotion)
     host, port = cfg.experiment["server"]["host"], cfg.experiment["server"]["port"]
-    server = ServerThread(create_app(preview_site=site), host, port).start()
+    server = ServerThread(create_app(preview_site=site, preview_view=view), host, port).start()
     url = f"{server.url}/core/site.html?site={site}"
     browser = None if args.no_browser else Browser(cfg.experiment.get("browser", "edge"), kiosk=False).open(url)
     console.print(f"Previewing [bold]{site}[/] at {url} (nothing is recorded). Ctrl+C to stop.")
@@ -136,8 +140,13 @@ def cmd_clean_pilot(args):
 
 
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["agent"]:
+        import subprocess
+        return subprocess.call([sys.executable, str(paths.ROOT / "answer_study" / "run.py"), *argv])
     p = argparse.ArgumentParser(prog="run.py", description="HCI emotion-induction trial platform")
     sub = p.add_subparsers(dest="command", required=True)
+    sub.add_parser("agent", help="run the trained answer-format demo")
 
     c = sub.add_parser("check", help="test config, stimuli, browser and sensors")
     c.add_argument("--group", choices=["G1", "G2", "G3"])
@@ -148,6 +157,7 @@ def main(argv=None):
     s = sub.add_parser("session", help="run one participant")
     s.add_argument("--group", required=True, choices=["G1", "G2", "G3"])
     s.add_argument("--participant", required=True, help="e.g. P01")
+    s.add_argument("--adaptive", action="store_true", help="generate a menu for each emotion using Ollama")
     s.add_argument("--mock", action="store_true", help="simulated sensors (no hardware)")
     s.add_argument("--fast", action="store_true", help="shorten every timing (testing only)")
     s.add_argument("--pilot", action="store_true", help="save under data/_pilot/ instead of data/")
@@ -159,6 +169,7 @@ def main(argv=None):
     v = sub.add_parser("preview", help="browse a group's website without recording")
     v.add_argument("--group", required=True, choices=["G1", "G2", "G3"])
     v.add_argument("--no-browser", action="store_true")
+    v.add_argument("--emotion", help="preview a model-generated menu for this emotional condition")
     v.set_defaults(func=cmd_preview)
 
     e = sub.add_parser("export", help="combine all sessions into data/exports/")

@@ -191,7 +191,13 @@ function setOpen(sid, reason) {
     const on = li.dataset.section === sid;
     li.classList.toggle('open', on);
     li.querySelector('.nav-item').setAttribute('aria-expanded', on);
-    li.querySelector('.dropdown').hidden = !on;
+    const dropdown = li.querySelector('.dropdown');
+    dropdown.hidden = !on;
+    if (on && li.closest('.adaptive')) {
+      dropdown.style.left = '0px';
+      const bounds = dropdown.getBoundingClientRect();
+      dropdown.style.left = `${Math.min(0, document.documentElement.clientWidth - bounds.right)}px`;
+    }
   });
   state.open = sid;
   state.hovered = null;
@@ -311,6 +317,14 @@ window.SiteEngine = {
   ready,
   configure(opts = {}) {
     state.sabotage = opts.sabotage || null;
+    if (opts.menuView) {
+      const nav = document.querySelector('.nav');
+      nav.classList.add('adaptive');
+      nav.style.setProperty('--menu-columns', opts.menuView.columns);
+      nav.style.setProperty('--menu-font', `${opts.menuView.font_px}px`);
+      nav.style.setProperty('--menu-pad', `${opts.menuView.padding_y_px}px`);
+      requestAnimationFrame(snapshotMenu);
+    }
   },
   reset() {
     clearTimeout(timers.glitch);
@@ -338,6 +352,10 @@ async function boot() {
   $app.removeAttribute('aria-busy');
   bindMenu();
   bindLogging();
+  if (!host) {
+    const { view } = await (await fetch('/api/preview/menu')).json();
+    window.SiteEngine.configure({ menuView: view });
+  }
   if (!host && params.get('page')) {            // preview only: deep-link a page / open a menu
     const [section, page] = params.get('page').split('/');
     state.current = { section, page };

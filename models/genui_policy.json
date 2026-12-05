@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "trained": "2026-12-03T22:58:34",
+  "source": "Four supplied study archives; trainer asw 31c25b96e560025c4ddcd7fc594c9229056c1725",
+  "looks": [
+    "text",
+    "visual",
+    "steps",
+    "example",
+    "summary",
+    "simple"
+  ],
+  "query_types": [
+    "comparison",
+    "concept",
+    "cause-effect",
+    "plan",
+    "calculation",
+    "other"
+  ],
+  "n_features": 86,
+  "C": 0.05,
+  "examples_by_kind": {
+    "preferred": 891,
+    "change": 774,
+    "back-stay": 39
+  },
+  "metrics": {
+    "examples": 1704,
+    "participants": 49,
+    "folds": 5,
+    "log_loss_model": 0.5917,
+    "log_loss_constant": 0.6797,
+    "top1_preferred_model": 0.387,
+    "choice_sets": 253,
+    "top1_preferred_popular_look": 0.443,
+    "top1_preferred_random_look": 0.312
+  },
+  "strongest_weights": [
+    [
+      "switches_so_far",
+      0.6
+    ],
+    [
+      "stay",
+      -0.188
+    ],
+    [
+      "cand=steps",
+      0.148
+    ],
+    [
+      "cand=simple*valence",
+      -0.126
+    ],
+    [
+      "cand=steps*type=calculation",
+      0.11
+    ],
+    [
+      "cand=example*type=calculation",
+      0.104
+    ],
+    [
+      "cand=simple",
+      -0.095
+    ],
+    [
+      "cand=text*arousal",
+      0.095
+    ],
+    [
+      "cand=steps*type=plan",
+      0.088
+    ],
+    [
+      "cand=steps*arousal",
+      -0.086
+    ],
+    [
+      "cand=steps*type=concept",
+      0.075
+    ],
+    [
+      "cand=example*type=plan",
+      -0.074
+    ],
+    [
+      "cand=visual*valence",
+      0.073
+    ],
+    [
+      "cand=simple*type=calculation",
+      -0.07
+    ],
+    [
+      "cand=summary*type=calculation",
+      -0.067
+    ]
+  ]
+}

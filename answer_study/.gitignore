@@ -1,0 +1,16 @@
+# participant data never goes into version control
+data/
+
+# the teammate's full project copy (source of the webcam sensors already merged into hci/ and models/)
+New instructions from miss/Talha(group member work)/
+
+# old phase-1 video stimuli kept locally (copyrighted)
+stimuli/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# API keys (GEMINI_API_KEY=...): never committed
+.env
+.camera-packages/

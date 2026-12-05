@@ -1,8 +1,10 @@
 # Emotion-Adaptive Menus: Trial Platform
 
+The trained **answer-format study** runs from [answer_study](answer_study/README.md). Its demo, evaluation on 49 participant groups, and commands for a prospective comparison are documented there.
+
 This platform runs a full experimental session with one command. It induces an emotion, has the participant complete website tasks, records eye tracking, GSR, heart rate and behaviour on one shared clock, and saves everything as model-ready data.
 
-This is **phase 1** of the project, which collects labelled data. Every participant uses one standard drop-down menu. The model trained on this data will drive the adaptive menus in phase 2.
+Standard sessions collect baseline data with a fixed dropdown menu. Adaptive sessions use a local language model to generate a menu layout for each assigned emotion.
 
 | Group | Emotions | Website (our own; information architecture modelled on WebArena, Zhou et al. 2024) |
 |---|---|---|
@@ -45,6 +47,23 @@ The terminal shows the current phase, live sensor rates and any warnings.
 To stop a session, press **Ctrl+C** in the terminal or **Ctrl+Shift+Q** in the browser. Both save what was recorded so far.
 
 ## Before the first real participant
+
+### Run with adaptive menus
+
+Install [Ollama](https://ollama.com/download) and start its local service. From PowerShell:
+
+```powershell
+ollama pull qwen2.5:1.5b
+python run.py preview --group G1 --emotion stress
+# Close the preview with Ctrl+C before starting the session.
+python run.py session --group G1 --participant P01 --adaptive --mock --fast --pilot
+```
+
+Open a dropdown to see the generated layout. For each task block, the backend sends the counterbalanced emotion, website name and menu sizes to the model configured in `config/experiment.yaml`. The model chooses the dropdown column count, label size and vertical padding within the renderer's supported ranges. These are hypotheses about usable layouts. The study has yet to measure whether they help participants.
+
+Generation finishes before recording starts. The model name and exact layouts are stored in `session.json` under `menu_plan` and restored on resume. If the service is unavailable or returns an invalid layout, startup reports the error. Omit `--adaptive` for the fixed-menu baseline.
+
+### Study setup
 
 1. **Sensors.** Set the GSR and heart-rate adapters in [config/devices.yaml](config/devices.yaml) (they start as `unset`) and install the matching library. Details are in [docs/experimental-setup.md](docs/experimental-setup.md).
 2. **Videos.** The calm and neutral clips are already installed. For G3, add the two film clips (`amusement.mp4`, `sadness.mp4`) as described in [stimuli/README.md](stimuli/README.md).

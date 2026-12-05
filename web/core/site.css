@@ -98,6 +98,16 @@ h1, h2, h3 { margin: 0; line-height: 1.25; }
 }
 .dd-item:hover { background: var(--brand-soft); color: var(--brand-strong); }
 
+.adaptive .dropdown:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(var(--menu-columns), minmax(0, 1fr));
+  width: min(calc(220px * var(--menu-columns)), 90vw);
+  min-width: 0;
+  max-height: calc(100vh - 112px);
+  overflow-y: auto;
+}
+.adaptive .dd-item { font-size: var(--menu-font); padding-block: var(--menu-pad); }
+
 /* ---------- loading (frustration lag) ---------- */
 .loader { position: fixed; inset: 112px 0 0 0; z-index: 15; display: none; place-items: center; background: rgba(244, 245, 247, .72); }
 .loading .loader { display: grid; }

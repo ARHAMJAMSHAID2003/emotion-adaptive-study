@@ -71,7 +71,7 @@ export async function tasks(step) {
   await new Promise((res) => frame.addEventListener('load', res, { once: true }));
   const engine = frame.contentWindow.SiteEngine;
   await engine.ready;
-  engine.configure({ sabotage: f.sabotage });
+  engine.configure({ sabotage: f.sabotage, menuView: p.menu_view });
 
   const snapTaskbar = () => {
     const els = [$('#tt'), $('#answer'), ...el.querySelectorAll('.opt'), $('#submit')].filter((x) => x && x.offsetParent);

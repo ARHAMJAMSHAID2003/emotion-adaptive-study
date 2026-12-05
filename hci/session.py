@@ -12,7 +12,7 @@ import random
 import shutil
 import threading
 
-from . import __version__, counterbalance, paths, sensors, tasks
+from . import __version__, counterbalance, menu_model, paths, sensors, tasks
 from .clock import SOURCE as CLOCK_SOURCE
 from .clock import now
 from .config import ConfigError, load_site, load_tasks
@@ -30,7 +30,7 @@ class SessionExists(Exception):
 
 class Session:
     def __init__(self, cfg, group_id, participant, *, mock=False, fast=False, pilot=False,
-                 resume=False, data_root=None):
+                 resume=False, data_root=None, adaptive=False):
         self.cfg = cfg
         self.group_id = group_id
         self.participant = participant
@@ -54,6 +54,11 @@ class Session:
         self.warnings = collections.deque(maxlen=8)
         self.rng = random.Random(self.number * 7919 + sum(map(ord, group_id)))
         self.blocks = self._build_blocks()
+        self.menu_plan = previous.get("menu_plan") if previous else None
+        if adaptive and previous and self.menu_plan is None:
+            raise ConfigError("This session began with the standard menu. Resume without --adaptive.")
+        if adaptive and self.menu_plan is None:
+            self.menu_plan = menu_model.generate_plan(cfg.experiment["menu_model"], self.site, self.blocks)
         self.steps = self._build_steps()
         self.store = SessionStore(self.folder)
         self.context = sensors.SensorContext()
@@ -141,6 +146,7 @@ class Session:
         return dict(type="tasks", phase="tasks", block=block["no"], params={
             "block": block["no"], "part": block["no"] * 2, "site": self.site["id"], "site_name": self.site["name"],
             "duration": self.cfg.timing("task_block", self.fast), "timeout": timeout,
+            "menu_view": self.menu_plan["views"][block["no"] - 1] if self.menu_plan else None,
             "flags": flags, "tasks": [tasks.client_view(x) for x in block["tasks"]]})
 
     def _build_steps(self):
@@ -490,6 +496,7 @@ class Session:
             "study": self.cfg.experiment["study_title"], "platform_version": __version__,
             "group": self.group_id, "participant": self.participant, "site": self.site["id"],
             "emotions": self.group["emotions"], "plan": self.plan,
+            "menu_plan": self.menu_plan,
             "blocks": [{k: b[k] for k in ("no", "emotion", "task_set", "variant")} for b in self.blocks],
             "flags": {"mock": self.mock, "fast": self.fast, "pilot": self.pilot},
             "status": self.status, "started": self.wall_zero,

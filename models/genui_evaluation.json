@@ -1,0 +1,41 @@
+{
+  "session_count": 52,
+  "input_rows": {
+    "interactions.csv": 260,
+    "adaptations.csv": 774
+  },
+  "sessions_without_training_examples": [
+    "P10"
+  ],
+  "folder_to_recorded_id_mismatches": {
+    "P58": "P33",
+    "P59": "P34"
+  },
+  "with_emotion": {
+    "examples": 1704,
+    "participants": 49,
+    "folds": 5,
+    "log_loss_model": 0.5917,
+    "log_loss_constant": 0.6797,
+    "top1_preferred_model": 0.387,
+    "choice_sets": 253,
+    "top1_preferred_popular_look": 0.443,
+    "top1_preferred_random_look": 0.312
+  },
+  "without_emotion": {
+    "examples": 1704,
+    "participants": 49,
+    "folds": 5,
+    "log_loss_model": 0.5903,
+    "log_loss_constant": 0.6797,
+    "top1_preferred_model": 0.379,
+    "choice_sets": 253,
+    "top1_preferred_popular_look": 0.443,
+    "top1_preferred_random_look": 0.312
+  },
+  "examples": {
+    "preferred": 891,
+    "change": 774,
+    "back-stay": 39
+  }
+}
